@@ -34,9 +34,9 @@ pip install -r requirements.txt
 3. **Настройте конфигурацию:**
 Откройте файл `main.py` и проверьте следующие параметры:
 ```python
-BOT_TOKEN = "8345895815:AAGdBZipHzRiXWYDwHaRGEUzza8ej90SKFc"
-SUPPORT_GROUP_ID = -1002655027782  # ID группы поддержки
-ADMIN_USERNAME = "anything_ai"  # Пользователь для отметки
+BOT_TOKEN = "блаблабла"
+SUPPORT_GROUP_ID = -блаблабла  # ID группы поддержки
+ADMIN_USERNAME = "sheshenagain"  # Пользователь для отметки
 ```
 
 ## 🚀 Запуск
