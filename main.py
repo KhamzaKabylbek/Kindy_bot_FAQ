@@ -75,12 +75,20 @@ class SupportBot:
     
     async def _handle_text_message(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Обработчик текстовых сообщений"""
-        await self._forward_message_to_support(update, context, "текстовое сообщение")
+        # Обрабатываем только сообщения из личных чатов (не из каналов)
+        if update.effective_chat.type == "private":
+            await self._forward_message_to_support(update, context, "текстовое сообщение")
+        else:
+            logger.info(f"Игнорирую текстовое сообщение из чата типа {update.effective_chat.type}")
     
     async def _handle_media_message(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Обработчик медиа сообщений"""
-        message_type = self._get_message_type(update.message)
-        await self._forward_message_to_support(update, context, message_type)
+        # Обрабатываем только сообщения из личных чатов (не из каналов)
+        if update.effective_chat.type == "private":
+            message_type = self._get_message_type(update.message)
+            await self._forward_message_to_support(update, context, message_type)
+        else:
+            logger.info(f"Игнорирую медиа сообщение из чата типа {update.effective_chat.type}")
     
     def _get_message_type(self, message) -> str:
         """Определение типа сообщения"""
@@ -122,6 +130,7 @@ class SupportBot:
                 support_message += f"<code>{update.message.text}</code>"
             
             # Отправляем сообщение в топик канала поддержки
+            logger.info(f"Отправляю сообщение в топик {TOPIC_ID} канала {SUPPORT_GROUP_ID}")
             sent_message = await context.bot.send_message(
                 chat_id=SUPPORT_GROUP_ID,
                 text=support_message,
